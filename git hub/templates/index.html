@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SafeCrowd AI Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Small CSS addition for the indicators */
+        .alert-banner { padding: 15px; border-radius: 8px; color: white; font-weight: bold; text-align: center; margin-top: 10px; }
+        .bg-green { background-color: #28a745; }
+        .bg-orange { background-color: #fd7e14; }
+        .bg-red { background-color: #dc3545; animation: blinker 1s linear infinite; }
+        @keyframes blinker { 50% { opacity: 0; } }
+        .input-group { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ SafeCrowd: Intelligent Crowd Monitoring</h1>
+        
+        <form method="POST" enctype="multipart/form-data" id="uploadForm">
+            <div class="upload-box">
+                <div class="input-group">
+                    <label>Set Safety Limit (Threshold): </label>
+                    <input type="number" name="threshold" value="{{ limit if limit else 100 }}" required>
+                </div>
+                <input type="file" name="image" id="fileInput" required>
+                <button type="submit" onclick="showLoading()">Analyze Crowd</button>
+            </div>
+        </form>
+
+        <div id="loading" style="display:none;">
+            <p>🔄 Swin Transformer is analyzing density...</p>
+        </div>
+
+        {% if count %}
+        <div class="result-section">
+            <div class="alert-banner bg-{{ status_color }}">
+                CROWD STATUS: {{ status }} (Limit: {{ limit }})
+            </div>
+
+            <h2 class="count-display">Estimated People: <span>{{ count }}</span></h2>
+            
+            <div class="img-container">
+                <img src="{{ url_for('static', filename='output.jpg') }}?{{ range(1, 1000) | random }}" width="100%">
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
