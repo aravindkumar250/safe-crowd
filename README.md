@@ -360,10 +360,4 @@ safecrowd/
 
 ---
 
-## 📄 License
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
-
----
-
 <p align="center">Made with ❤️ at RGMCET, Nandyal &nbsp;|&nbsp; Department of CSE (Data Science) &nbsp;|&nbsp; 2025</p>
